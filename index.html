@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IG 個人品牌顧問與內容生成器｜免登入一鍵產出精準獲客策略</title>
+  <meta name="description" content="免登入帳號即可使用！填入姓名、目標客群、產品或服務，自動生成 IG 個人品牌名稱、60字內 BIO、主視覺配色、輪播圖主題、Reels 短影音與限動腳本。" />
+  <style>
+    :root {
+      --bg: #f5f6fb;
+      --card: #ffffff;
+      --card-subtle: #f9faff;
+      --border: #e4e7f2;
+      --border-focus: #483ff0;
+      --text: #16192c;
+      --text-secondary: #50566e;
+      --text-muted: #8288a0;
+      --primary: #483ff0;
+      --primary-hover: #3a31d8;
+      --primary-soft: #edeefe;
+      --primary-soft-text: #3b32d1;
+      --success: #0d9468;
+      --success-soft: #e6f7f1;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 6px 24px rgba(22, 25, 44, 0.05), 0 1px 3px rgba(22, 25, 44, 0.04);
+      --shadow-item: 0 2px 10px rgba(22, 25, 44, 0.035);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 16px 76px;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    .hero { text-align: center; padding: 10px 8px 26px; }
+    .hero-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: inset 0 0 0 1px rgba(72, 63, 240, 0.14);
+    }
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 530px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+    .panel-title {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .free-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-soft-text);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .field label .req { color: #e03e3e; margin-left: 3px; }
+    .field-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      resize: vertical;
+    }
+    input[type="text"]::placeholder, textarea::placeholder { color: #a0a6bd; }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(72, 63, 240, 0.12);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 15px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(72, 63, 240, 0.28);
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-secondary {
+      border: 1px solid #dcdff2;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn-secondary:hover { background: #e2e4fd; }
+    .btn-ghost {
+      background: #fff;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--card-subtle); color: var(--text); }
+
+    .error-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .results-wrap { display: none; }
+    .results-wrap.active { display: block; animation: fadeUp 0.3s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .summary-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-item);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .summary-meta { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
+    .summary-meta strong { color: var(--text); }
+    .summary-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-mini {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn-mini:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-mini.primary-mini {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-mini.primary-mini:hover { background: var(--primary-hover); color: #fff; }
+
+    .jump-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .jump-nav::-webkit-scrollbar { display: none; }
+    .jump-pill {
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .jump-pill:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .section-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 16px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .num-badge {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .section-header h2 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .option-list { display: flex; flex-direction: column; gap: 13px; }
+    .option-card {
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-item);
+      transition: border-color 0.16s ease;
+    }
+    .option-card:hover { border-color: #c7cdf0; }
+
+    .option-card.compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .brand-name-text { font-size: 16.5px; font-weight: 800; color: var(--text); }
+    .brand-name-note { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .option-tag-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .option-label { font-size: 14.5px; font-weight: 800; color: var(--primary-soft-text); }
+    .pill-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef1f8;
+      color: var(--text-secondary);
+    }
+    .pill-meta.ok { background: var(--success-soft); color: var(--success); }
+
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .copy-btn.copied {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .option-body {
+      font-size: 14.5px;
+      color: #2b3048;
+      white-space: pre-line;
+      line-height: 1.74;
+    }
+
+    .swatch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .swatch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 10px 5px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .swatch-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .starter-tip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-top: 8px;
+    }
+    .starter-tip h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+    .starter-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .step-box {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .step-box strong {
+      display: block;
+      color: var(--primary-soft-text);
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #16192c;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      body { padding: 18px 12px 64px; }
+      .panel, .section-block { padding: 18px 15px; }
+      .btn-secondary-row { grid-template-columns: 1fr; }
+      .option-top { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-icon" aria-hidden="true">✦</div>
+      <h1>IG 個人品牌顧問與內容生成器</h1>
+      <p>免登入任何帳號・簡單填入 3 個問題，立即產出高轉換 BIO、視覺配色、輪播圖主題、Reels 短影音與限動腳本。</p>
+    </header>
+
+    <main>
+      <section class="panel" aria-label="品牌基礎設定">
+        <div class="panel-title">
+          <span>✍️ 品牌基礎設定</span>
+          <span class="free-badge">免登入・直接分享可用</span>
+        </div>
+
+        <div class="field">
+          <label for="inputName">1. 個人姓名／藝名／品牌名 <span class="req">*</span></label>
+          <input type="text" id="inputName" placeholder="例如：健身教練傑克、莉莉老師、小美營養師" />
+        </div>
+
+        <div class="field">
+          <label for="inputAudience">2. 經營目標客群 <span class="req">*</span></label>
+          <div class="field-hint">建議包含：性別、年齡、身分、目前最困擾的痛點、渴望的改變（也可點選下方快捷標籤）</div>
+          <textarea id="inputAudience" rows="3" placeholder="例如：30-45歲辦公室白領與產後媽媽，沒時間運動、試過少吃一直復胖，想健康減脂找回自信體態"></textarea>
+          <div class="chip-row">
+            <button type="button" class="chip" data-target="inputAudience" data-text="35-50歲忙碌女性，被工作家庭綁住，想增加第二收入">+ 35-50歲想斜槓女性</button>
+            <button type="button" class="chip" data-target="inputAudience" data-text="30-45歲久坐上班族，沒時間運動、代謝變慢，想減脂瘦肚子">+ 30-45歲想減脂上班族</button>
+            <button type="button" class="chip" data-target="inputAudience" data-text="28-45歲愛美女性，擦很多保養品仍暗沉初老，想養出透亮好膚質">+ 28-45歲保養抗老族</button>
+            <button type="button" class="chip" data-target="inputAudience" data-text="想經營IG個人品牌卻不知道怎麼定位、發了貼文沒精準客源的創業者">+ IG獲客卡關創業者</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inputProduct">3. 經營的產品或服務項目 <span class="req">*</span></label>
+          <div class="field-hint">填入你想推廣的核心產品、課程、服務或一對一諮詢項目</div>
+          <textarea id="inputProduct" rows="2" placeholder="例如：線上居家飲食體態管理、營養保健食品搭配與一對一教練諮詢"></textarea>
+        </div>
+
+        <div id="errorBox" class="error-msg" role="alert">請先填寫完整以上 3 個欄位（或點擊「⚡ 帶入範例」立即體驗）！</div>
+
+        <div class="btn-stack">
+          <button type="button" id="generateBtn" class="btn-primary">
+            <span>✨ 🚀 一鍵生成專屬 IG 品牌策略</span>
+          </button>
+          <div class="btn-secondary-row">
+            <button type="button" id="sampleBtn" class="btn-secondary">⚡ 帶入範例（切換產業）</button>
+            <button type="button" id="clearBtn" class="btn-secondary btn-ghost">↺ 清空重填</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="resultsWrap" class="results-wrap">
+        <div class="summary-bar">
+          <div class="summary-meta" id="summaryMeta"></div>
+          <div class="summary-actions">
+            <button type="button" id="regenBtn" class="btn-mini">🔄 換一組切角靈感</button>
+            <button type="button" id="shareLinkBtn" class="btn-mini">🔗 複製專屬結果連結</button>
+            <button type="button" id="copyAllBtn" class="btn-mini primary-mini">📦 一鍵複製全部策略</button>
+          </div>
+        </div>
+
+        <nav class="jump-nav" aria-label="結果章節導覽">
+          <a class="jump-pill" href="#sec-1">1. 品牌名稱</a>
+          <a class="jump-pill" href="#sec-2">2. 60字 BIO</a>
+          <a class="jump-pill" href="#sec-3">3. 視覺配色</a>
+          <a class="jump-pill" href="#sec-4">4. 輪播主題</a>
+          <a class="jump-pill" href="#sec-5">5. Reels 腳本</a>
+          <a class="jump-pill" href="#sec-6">6. 限動腳本</a>
+        </nav>
+
+        <section id="sec-1" class="section-block">
+          <div class="section-header">
+            <div class="num-badge">1</div>
+            <div>
+              <h2>建議個人品牌名稱</h2>
+              <div class="section-sub">IG 名字欄位支援關鍵字搜尋（SEO），「稱呼＋專業價值」讓目標客群一搜就找到你</div>
+            </div>
+          </div>
+          <div id="listNames" class="option-list"></div>
+        </section>
+
+        <section id="sec-2" class="section-block">
+          <div class="section-header">
+            <div class="num-badge">2</div>
+            <div>
+              <h2>個人檔案簡介 BIO（嚴格遵守 60 字以內）</h2>
+              <div class="section-sub">新訪客點進主頁 3 秒決定是否追蹤！已自動精煉並即時檢核字數（含標點與表情 ≤ 60 字）</div>
+            </div>
+          </div>
+          <div id="listBios" class="option-list"></div>
+        </section>
+
+        <section id="sec-3" class="section-block">
+          <div class="section-header">
+            <div class="num-badge">3</div>
+            <div>
+              <h2>建議品牌主視覺配色與意象</h2>
+              <div class="section-sub">選定 1 組固定配色（背景色＋主字色＋重點色），直接複製色碼套用到 Canva 圖卡</div>
+            </div>
+          </div>
+          <div id="listVisuals" class="option-list"></div>
+        </section>
+
+        <section id="sec-4" class="section-block">
+          <div class="section-header">
+            <div class="num-badge">4</div>
+            <div>
+              <h2>IG 輪播圖三個精準主題</h2>
+              <div class="section-sub">依「內容引流 → 建立信任 → 精準轉單」漏斗設計，含封面大標題與逐頁大綱</div>
+            </div>
+          </div>
+          <div id="listCarousels" class="option-list"></div>
+        </section>
+
+        <section id="sec-5" class="section-block">
+          <div class="section-header">
+            <div class="num-badge">5</div>
+            <div>
+              <h2>IG Reels 短影音三個口播腳本（1 分鐘內）</h2>
+              <div class="section-sub">內建黃金前 3 秒停滑鉤子＋痛點共鳴＋觀點翻轉＋私訊行動呼籲，對鏡照念即可開拍</div>
+            </div>
+          </div>
+          <div id="listReels" class="option-list"></div>
+        </section>
+
+        <section id="sec-6" class="section-block">
+          <div class="section-header">
+            <div class="num-badge">6</div>
+            <div>
+              <h2>IG 限動 3 個腳本</h2>
+              <div class="section-sub">貼文與短影音負責抓新流量，限時動態負責「投票破冰、日常種草、私訊收單」</div>
+            </div>
+          </div>
+          <div id="listStories" class="option-list"></div>
+        </section>
+
+        <section class="starter-tip">
+          <h3>🚀 新夥伴啟動 IG 獲客：第一週落地 3 步驟</h3>
+          <div class="starter-steps">
+            <div class="step-box">
+              <strong>Step 1｜升級帳號門面</strong>
+              從上方挑 1 個品牌名稱與 60 字內 BIO 換上，頭像換成光線明亮的微笑半身照。
+            </div>
+            <div class="step-box">
+              <strong>Step 2｜發布置頂輪播</strong>
+              用「輪播主題 1」做成 6-7 張圖卡發布並置頂，同天發「限動腳本 1」投票破冰。
+            </div>
+            <div class="step-box">
+              <strong>Step 3｜短影音＋限動收單</strong>
+              照唸拍一支 45 秒「Reels 腳本 1」，搭配「限動腳本 3」引導有需求的精準客私訊關鍵字！
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">✓ 已複製到剪貼簿</div>
+
+  <script>
+    const SAMPLES = [
+      {
+        name: "健身教練傑克",
+        audience: "30-45歲，辦公室白領，雙北地區，月收7萬以上，沒時間運動，想減脂",
+        product: "線上居家健身教練與健康飲食一對一諮詢"
+      },
+      {
+        name: "莉莉老師",
+        audience: "35-50歲想兼顧家庭與增加第二收入的女性，每天被工作與小孩綁住，怕囤貨與創業高風險",
+        product: "IG 個人品牌斜槓創業陪跑與精準獲客系統"
+      },
+      {
+        name: "安安美學顧問",
+        audience: "28-45歲注重氣色的忙碌職場女性，買了一堆保養品卻還是暗沉敏感、上妝容易卡粉，想養出素顏好膚質",
+        product: "問題肌膚居家保養規劃、膠原蛋白內調外養與一對一膚況諮詢"
+      },
+      {
+        name: "亞倫 Aaron",
+        audience: "28-40歲想突破薪資天花板的上班族，買了很多商業書與線上課卻沒時間看完，想高效提升職場變現力",
+        product: "高效商業閱讀實戰課與個人職涯變現一對一諮詢"
+      }
+    ];
+
+    const CATEGORY_META = {
+      health: {
+        pain: "沒時間運動又怕少吃復胖",
+        desire: "健康減脂找回自信體態",
+        shortDesire: "健康減脂不復胖",
+        role: "體態飲食教練",
+        kw: ["減脂", "菜單", "輕盈"],
+        shortService: "居家體態飲食規劃"
+      },
+      beauty: {
+        pain: "擦一堆保養品卻還是暗沉無感",
+        desire: "養出素顏也發光的好膚質",
+        shortDesire: "養出透亮好膚質",
+        role: "肌膚美學顧問",
+        kw: ["透亮", "保養", "膚況"],
+        shortService: "精準問題肌保養規劃"
+      },
+      biz: {
+        pain: "很努力發文卻找不到精準客源",
+        desire: "建立自動吸客的個人品牌與第二收入",
+        shortDesire: "打造穩定第二收入",
+        role: "品牌獲客教練",
+        kw: ["定位", "破局", "創業"],
+        shortService: "IG個人品牌獲客陪跑"
+      },
+      finance: {
+        pain: "想做好規劃卻怕資訊太雜買錯踩雷",
+        desire: "打造穩健安心的資產與財務選擇權",
+        shortDesire: "穩健累積資產選擇權",
+        role: "財務規劃顧問",
+        kw: ["藍圖", "配置", "規劃"],
+        shortService: "一對一資產財務規劃"
+      },
+      parenting: {
+        pain: "每天陪孩子耗盡心力卻不知道怎麼引導",
+        desire: "用溫和有效的方法陪孩子自信成長",
+        shortDesire: "陪孩子自信快樂成長",
+        role: "親子成長顧問",
+        kw: ["教養", "書單", "陪伴"],
+        shortService: "親子共學與教養諮詢"
+      },
+      mind: {
+        pain: "長期照顧別人卻忽略自己、內心容易內耗",
+        desire: "找回內在平靜與生活主導權",
+        shortDesire: "找回內在平靜與力量",
+        role: "身心療癒引導師",
+        kw: ["療癒", "靜心", "能量"],
+        shortService: "一對一身心平衡引導"
+      },
+      knowledge: {
+        pain: "花很多時間學習卻無法真正落地變現",
+        desire: "用最少時間掌握核心突破職涯卡點",
+        shortDesire: "高效學習突破職涯",
+        role: "實戰成長教練",
+        kw: ["攻略", "突破", "升級"],
+        shortService: "高效實戰陪跑諮詢"
+      },
+      general: {
+        pain: "試過很多方法卻一直走冤枉路",
+        desire: "用對方法穩定看見理想改變",
+        shortDesire: "穩定達成理想目標",
+        role: "專屬實戰顧問",
+        kw: ["攻略", "評估", "改變"],
+        shortService: "一對一客製化規劃"
+      }
+    };
+
+    function charCount(str) { return [...str].length; }
+
+    function sliceChars(str, maxLen) {
+      const arr = [...str];
+      return arr.length <= maxLen ? str : arr.slice(0, maxLen).join("");
+    }
+
+    function cleanPhrase(str, maxLen) {
+      let s = (str || "")
+        .replace(/^(例如[:：]?|像是|主要是|專門針對|針對|提供|協助|幫助)/, "")
+        .replace(/[。！!？?；;，,、]+$/g, "")
+        .trim();
+      if (!maxLen || charCount(s) <= maxLen) return s;
+
+      const parts = s.split(/(?:與|及|和|搭配|結合|加上|以及)/).map(p => p.trim()).filter(Boolean);
+      if (parts.length > 1 && charCount(parts[0]) >= 3 && charCount(parts[0]) <= maxLen) {
+        return parts[0];
+      }
+      return sliceChars(s, maxLen).replace(/(與|及|和|的|之|在|卻|還|是|有|讓|給|用|上)$/, "");
+    }
+
+    function detectCategory(NameAndAud, rawProd) {
+      const rules = [
+        ["beauty", /膠原蛋白|膚況|肌膚|保養|抗老|美業|美容|霧眉|美甲|美睫|彩妝|穿搭|氣色|敏感肌|醫美|養膚|卡粉|暗沉/g],
+        ["biz", /個人品牌|自媒體|斜槓|創業|副業|獲客|流量|變現|組織|直銷|微商|電商|團購|陪跑|加盟|第二收入/g],
+        ["finance", /理財|投資|保險|買房|看房|房貸|首購|資產|財務|ETF|退休|被動收入/g],
+        ["health", /減脂|減肥|瘦身|瘦肚子|體態|健身|運動|營養|代餐|飲食|代謝|腸道|乳清|保健|復胖/g],
+        ["parenting", /育兒|親子|兒童|教養|伴讀|繪本|考私中|孩子|寶寶/g],
+        ["mind", /身心靈|療癒|芳療|精油|塔羅|冥想|情緒|內耗|脈輪|人類圖/g],
+        ["knowledge", /閱讀|商業書|職場|職涯|英文|語言|教學|簡報|業務|銷售|講師|課程/g]
+      ];
+      let best = "general";
+      let bestScore = 0;
+      for (const [cat, rx] of rules) {
+        const m1 = (NameAndAud.match(rx) || []).length;
+        const m2 = (rawProd.match(rx) || []).length * 2;
+        if (m1 + m2 > bestScore) {
+          bestScore = m1 + m2;
+          best = cat;
+        }
+      }
+      return best;
+    }
+
+    function compactPain(painStr, maxLen, fallback) {
+      if (charCount(painStr) <= maxLen) return painStr;
+      const afterCue = painStr.match(/(?:卻還是|卻一直|卻|總是|一直)(.+)$/);
+      if (afterCue && charCount(afterCue[1]) >= 3 && charCount(afterCue[1]) <= maxLen) {
+        return cleanPhrase(afterCue[1], maxLen);
+      }
+      return cleanPhrase(fallback, maxLen);
+    }
+
+    function analyzeInputs(rawName, rawAud, rawProd, seed = 0) {
+      const fullName = cleanPhrase(rawName, 12);
+      let shortName = fullName
+        .replace(/^(健身教練|營養師|美容師|美學顧問|理財顧問|品牌顧問|斜槓教練)/, "")
+        .replace(/(老師|教練|顧問|營養師|總監|主理人|學姊|學長)$/, "")
+        .trim();
+      if (!shortName || charCount(shortName) < 2) shortName = cleanPhrase(fullName, 6);
+      const hasRoleInName = /(教練|老師|顧問|營養師|醫師|總監|主理人|專家)/.test(fullName);
+
+      const combined = `${rawName} ${rawAud} ${rawProd}`;
+      const isFemale = /女|媽|產後|寶媽|姐|閨蜜|她|妳|美業|保養|膚|美甲|霧眉|婦/.test(combined) && !/男性專屬/.test(combined);
+      const you = isFemale ? "妳" : "你";
+
+      const category = detectCategory(`${rawName} ${rawAud}`, rawProd);
+      const meta = CATEGORY_META[category];
+
+      const audClauses = rawAud.split(/[，,、。；;／/\n]+/).map(s => s.trim()).filter(Boolean);
+      const prodClauses = rawProd.split(/[，,、。；;／/\n]+/).map(s => s.trim()).filter(Boolean);
+
+      // 1) Extract Persona cleanly (keep age + core identity noun)
+      const identityCues = audClauses.filter(c =>
+        !/^(沒時間|試過|怕|擔心|不會|不知道|一直|總是|困擾|想|希望|渴望|月收|每天被|買了|擦了)/.test(c)
+      );
+      let personaRaw = identityCues[0] || audClauses[0] || "忙碌現代人";
+      if (identityCues[1] && (/^\d+[-~～]?\d*歲$/.test(personaRaw) || charCount(personaRaw) <= 4) && !/地區|以上/.test(identityCues[1])) {
+        personaRaw += identityCues[1];
+      }
+      personaRaw = personaRaw
+        .replace(/(?:想要|想|希望)[^，,、]*?的/, "")
+        .replace(/注重[^，,、]*?的/, "");
+      const persona = cleanPhrase(personaRaw, 12) || "目標客群";
+
+      // 2) Extract Pain Point
+      const painClause = audClauses.find(c =>
+        /沒時間|怕|不會|卡關|焦慮|復胖|暗沉|卡粉|敏感|沒效|不知道|沒人|困擾|壓力|瓶頸|綁住|累|難|缺/.test(c) &&
+        !/^(想|希望|渴望)/.test(c)
+      );
+      const painFull = painClause ? cleanPhrase(painClause, 18) : meta.pain;
+
+      // 3) Extract Desire
+      const desireMatch = rawAud.match(/(?:想要|想|希望|渴望|找回|養出|打造|突破|提升|改善|達成)([^，,、。；;\n]{2,16})/);
+      let desireFull = meta.desire;
+      if (desireMatch && desireMatch[1]) {
+        let d = desireMatch[1]
+          .replace(/的[^，,、。]{0,6}(人|女性|媽媽|上班族|夫妻|族群|朋友|白領|創業者|女孩|男生|家庭).*$/, "")
+          .trim();
+        if (charCount(d) >= 2 && charCount(d) <= 4) {
+          if (d === "減脂" || d === "瘦身" || d === "減肥") d = `健康${d}不復胖`;
+          else if (d === "變美") d = "養出精緻好狀態";
+          else if (d === "買房") d = "安心買到理想好房";
+          else if (d === "創業" || d === "斜槓") d = `穩健${d}增加收入`;
+        } else if (/^買第一間房$/.test(d)) {
+          d = "安心買到第一間房";
+        }
+        if (charCount(d) >= 2) desireFull = cleanPhrase(d, 13);
+      }
+
+      // 4) Extract Product / Service cleanly
+      const coreProd = cleanPhrase(prodClauses[0] || rawProd, 11) || meta.shortService;
+      const subProd = prodClauses[1] ? cleanPhrase(prodClauses[1], 11) : "一對一客製化指導";
+      const dmKeyword = meta.kw[seed % meta.kw.length];
+
+      // Strictly bounded BIO tokens (100% complete words, guaranteed <= 60 chars total)
+      const strippedAgePersona = persona.replace(/^\d+[-~～]\d+歲/, "");
+      const bioPersona = charCount(persona) <= 9 ? persona : (charCount(strippedAgePersona) >= 2 && charCount(strippedAgePersona) <= 9 ? strippedAgePersona : "忙碌現代族群");
+      const bioProd = charCount(coreProd) <= 10 ? coreProd : meta.shortService;
+      const bioDesire = charCount(desireFull) <= 9 ? desireFull : meta.shortDesire;
+      const bioPain = compactPain(painFull, 10, meta.pain);
+
+      return {
+        fullName, shortName, hasRoleInName, you, category, meta,
+        persona, painFull, desireFull, coreProd, subProd, dmKeyword,
+        bioPersona, bioProd, bioDesire, bioPain, seed
+      };
+    }
+
+    function fitBio60(candidates) {
+      for (const c of candidates) {
+        if (charCount(c) <= 60) return c;
+      }
+      return sliceChars(candidates[candidates.length - 1], 59) + "！";
+    }
+
+    function buildStrategy(ctx) {
+      const {
+        fullName, shortName, hasRoleInName, you, category, meta,
+        persona, painFull, desireFull, coreProd, subProd, dmKeyword,
+        bioPersona, bioProd, bioDesire, bioPain, seed
+      } = ctx;
+
+      const displayRoleName = hasRoleInName ? fullName : `${shortName}｜${meta.role}`;
+
+      // 1. 3 Brand Names (complete words, zero mid-word cuts)
+      const nameSets = [
+        [
+          [`${shortName}｜${bioProd}`, `直接點出核心服務，IG 搜尋關鍵字（SEO）排名最強`],
+          [hasRoleInName ? `${fullName}・${bioDesire}` : `${fullName}・${meta.role}`, `建立專家與顧問信任感，拉高品牌專業度`],
+          [`${shortName}｜陪${you}${bioDesire}`, `結果導向命名，讓精準客群點進主頁一秒對號入座`]
+        ],
+        [
+          [`${shortName}・${meta.shortService}`, `清楚呈現專業領域、降低推銷戒心，收藏與追蹤率高`],
+          [`${shortName}｜${bioPersona}的${meta.role}`, `直接點名服務族群，精準吸引同頻高意願客群`],
+          [`${displayRoleName} 🚀`, `簡潔俐落好記，適合搭配短影音口播建立個人 IP`]
+        ]
+      ];
+      const roleTitles = nameSets[seed % nameSets.length];
+
+      // 2. 3 BIOs (Strictly <= 60 chars, verified by charCount)
+      const bio1 = seed % 2 === 0
+        ? fitBio60([
+            `專為${bioPersona}打造的${bioProd}✨\n不走冤枉路，陪${you}${bioDesire}\n👇私訊「${dmKeyword}」領取新手攻略`,
+            `專為${bioPersona}設計的${bioProd}✨\n陪${you}${bioDesire}\n👇私訊「${dmKeyword}」領攻略`,
+            `${bioPersona}專屬｜${bioProd}\n陪${you}${bioDesire}✨私訊「${dmKeyword}」`
+          ])
+        : fitBio60([
+            `給忙碌${bioPersona}的${bioProd}💡\n用20%關鍵動作，陪${you}${bioDesire}\n👇私訊「${dmKeyword}」免費領取指南`,
+            `給${bioPersona}的${bioProd}💡\n陪${you}無痛${bioDesire}\n👇私訊「${dmKeyword}」領指南`,
+            `${bioPersona}必看｜${bioProd}\n陪${you}${bioDesire}💡私訊「${dmKeyword}」`
+          ]);
+
+      const bio2 = fitBio60([
+        `困擾「${bioPain}」？\n透過${bioProd}，忙碌也能${bioDesire}🌿\n💌私訊「${dmKeyword}」預約1對1評估`,
+        `總是${bioPain}？\n用${bioProd}陪${you}${bioDesire}\n💌私訊「${dmKeyword}」預約評估`,
+        `告別${bioPain}！\n${bioProd}陪${you}${bioDesire}💌私訊「${dmKeyword}」`
+      ]);
+
+      const bio3 = fitBio60([
+        `${displayRoleName}✨\n不靠硬撐！用${bioProd}陪${you}${bioDesire}\n👇準備好改變？私訊「${dmKeyword}」開始`,
+        `${displayRoleName}✨\n用${bioProd}陪${you}${bioDesire}\n👇私訊「${dmKeyword}」立即開始`,
+        `${sliceChars(displayRoleName, 12)}\n用${bioProd}陪${you}${bioDesire}👇私訊「${dmKeyword}」`
+      ]);
+
+      const bios = [
+        { title: "高轉換 BIO 選項 1（精準受眾＋免費誘因引流）", text: bio1 },
+        { title: "高轉換 BIO 選項 2（痛點共鳴＋預約一對一諮詢）", text: bio2 },
+        { title: "高轉換 BIO 選項 3（專家定位＋直接行動呼籲）", text: bio3 }
+      ];
+
+      // 3. Visual Palettes (3 distinct palettes per industry)
+      const palettesByCat = {
+        health: [
+          {
+            title: "視覺提案 1｜清新鼠尾草綠（建立健康自然、零壓力的信任感）",
+            colors: [{ label: "背景暖米白", hex: "#FAF8F5" }, { label: "主字鼠尾草綠", hex: "#355E4B" }, { label: "重點活力橘", hex: "#E87A48" }],
+            desc: "版面意象：溫暖米白底搭配森林草本綠標題，重點數字以活力橘點綴。照片多用自然光、健康餐盤與運動生活微笑照，消除推銷距離感。"
+          },
+          {
+            title: "視覺提案 2｜專業極簡純淨白（凸顯科學邏輯與前後改變對照）",
+            colors: [{ label: "背景純淨白", hex: "#FFFFFF" }, { label: "主字深岩灰", hex: "#222933" }, { label: "重點薄荷青", hex: "#2A9D8F" }],
+            desc: "版面意象：大量留白搭配粗黑體大字，一張圖卡只講一個觀點。極適合拆解減脂飲食誤區、數據圖表與學員真實見證。"
+          },
+          {
+            title: "視覺提案 3｜溫柔燕麥奶茶色（拉近媽媽與女性上班族距離）",
+            colors: [{ label: "背景燕麥奶", hex: "#F6EFEA" }, { label: "主字可可棕", hex: "#544033" }, { label: "重點玫瑰粉棕", hex: "#C97B63" }],
+            desc: "版面意象：柔和大地色系，傳遞「懂妳的忙碌、陪妳溫和變好」的品牌溫度，女性受眾的收藏率與私訊率極高。"
+          }
+        ],
+        beauty: [
+          {
+            title: "視覺提案 1｜高級柔霧乾燥玫瑰（展現精緻好氣色與溫柔質感）",
+            colors: [{ label: "背景絲絨米白", hex: "#FCF9F7" }, { label: "主字深摩卡", hex: "#3B2E2A" }, { label: "重點乾燥玫瑰", hex: "#C47A77" }],
+            desc: "版面意象：乾淨通透的裸膚色調，搭配自然光近拍膚質與保養質地照，一眼傳遞「精準養膚、不盲目跟風」的美學品味。"
+          },
+          {
+            title: "視覺提案 2｜法式極簡香檳金（塑造高單價美學顧問權威感）",
+            colors: [{ label: "背景冷調白", hex: "#F8F8FA" }, { label: "主字曜石黑", hex: "#1E1E24" }, { label: "重點香檳金", hex: "#B89566" }],
+            desc: "版面意象：俐落留白雜誌風，關鍵字以香檳金底線標記，營造一對一專屬美學顧問的高級感。"
+          },
+          {
+            title: "視覺提案 3｜純淨修護霧灰綠（強調成分安心、理性問題肌改善）",
+            colors: [{ label: "背景霧藍白", hex: "#F4F7F9" }, { label: "主字深灰藍", hex: "#2B4150" }, { label: "重點茶萃綠", hex: "#6B9080" }],
+            desc: "版面意象：清爽理性的實驗室色調，適合保養步驟圖解、錯誤習慣糾正與膚況紀錄對比。"
+          }
+        ],
+        biz: [
+          {
+            title: "視覺提案 1｜實戰顧問深海藍（展現系統化方法與高可信度）",
+            colors: [{ label: "背景極簡灰白", hex: "#F6F8FC" }, { label: "主字海軍深藍", hex: "#1B2A4A" }, { label: "重點琥珀金", hex: "#D9822B" }],
+            desc: "版面意象：深藍大字配乾淨白底，核心結論用琥珀金框出。呈現「有邏輯、有系統、不畫大餅」的陪跑教練形象。"
+          },
+          {
+            title: "視覺提案 2｜優雅自由赤陶暖白（吸引想兼顧家庭與收入的女性）",
+            colors: [{ label: "背景暖杏白", hex: "#FAF6F1" }, { label: "主字深炭棕", hex: "#2D2622" }, { label: "重點赤陶橘紅", hex: "#C85A32" }],
+            desc: "版面意象：溫暖且具行動力的色調，搭配咖啡廳筆電工作、自信半身照，傳遞「自主掌握時間與收入選擇權」的嚮往感。"
+          },
+          {
+            title: "視覺提案 3｜現代黑金策略風（高視覺停滑力、強化個人觀點）",
+            colors: [{ label: "背景碳黑灰", hex: "#181920" }, { label: "主字俐落白", hex: "#F5F6FA" }, { label: "重點霧亮金", hex: "#E0B354" }],
+            desc: "版面意象：在淺色動態牆中一秒抓住眼球！適合發布商業思維翻轉、獲客底層邏輯與高單價諮詢定位。"
+          }
+        ]
+      };
+      const defaultPalettes = [
+        {
+          title: "視覺提案 1｜專業智庫海軍藍（條理分明、快速建立專家信任）",
+          colors: [{ label: "背景雲朵白", hex: "#F7F9FC" }, { label: "主字深海藍", hex: "#1E3A5F" }, { label: "重點亮珀橘", hex: "#E76F51" }],
+          desc: "版面意象：深邃海軍藍主字配大面積留白，重點句用亮橘色標示，讓複雜專業知識一眼好讀、提升收藏率。"
+        },
+        {
+          title: "視覺提案 2｜溫潤燕麥大地色（親和陪伴、降低新訪客防備心）",
+          colors: [{ label: "背景燕麥奶白", hex: "#FAF7F2" }, { label: "主字深可可", hex: "#3A2E28" }, { label: "重點焦糖金棕", hex: "#B67846" }],
+          desc: "版面意象：溫暖柔和的大地色系，給讀者「像一位懂我的專業朋友」的安心感，適合真實案例與日常觀點分享。"
+        },
+        {
+          title: "視覺提案 3｜現代商務黑金風（高質感氣場、凸顯獨特觀點）",
+          colors: [{ label: "背景碳黑灰", hex: "#1A1C23" }, { label: "主字純淨白", hex: "#F8F9FA" }, { label: "重點香檳金", hex: "#D4AF37" }],
+          desc: "版面意象：高對比深色版面、少字大字直擊痛點，適合展示高價值諮詢與一對一顧問服務。"
+        }
+      ];
+      const visuals = palettesByCat[category] || defaultPalettes;
+
+      // 4. IG Carousels (3 funnel-aligned precision topics, with seed hook alternates)
+      const hook1 = seed % 2 === 0
+        ? `${you}一直沒辦法${desireFull}，往往不是不夠努力，而是第一步就做反了`
+        : `為什麼越用力想解決「${painFull}」，反而越容易卡在原地？`;
+      const hook2 = seed % 2 === 0
+        ? `同樣想${desireFull}，為什麼有人輕鬆做到，有人卻一直「${painFull}」？差在這 3 件事`
+        : `別再白忙了！${persona}最常踩的 3 個隱形誤區（第 3 個最多人中）`;
+      const hook3 = seed % 2 === 0
+        ? `給不想再走冤枉路的${persona}：如果今年真心想${desireFull}，這是我陪${you}走的路徑`
+        : `從「${painFull}」到成功${desireFull}：我們是如何不靠硬撐做到的？`;
+
+      const carousels = [
+        {
+          title: "輪播主題 1【破圈引流篇｜反直覺挖洞，賺高收藏與分享】",
+          meta: "漏斗：內容引流｜建議 7 張（1080×1350）",
+          text: `【封面大標題】${hook1}\n【目標受眾】正困擾於「${painFull}」的${persona}\n【逐頁大綱】\n・第 1 張（封面挖洞）：提出反直覺洞察，讓目標客群停下來滑開第 2 張\n・第 2 張（痛點共鳴）：描寫${persona}每天忙碌卻遲遲看不到改變的真實心聲\n・第 3 張（排除誤區）：點破一般人最常做錯的 2 個消耗性做法\n・第 4-5 張（具體解法）：公開「${coreProd}」最關鍵的 3 個低門檻調整步驟\n・第 6 張（填洞總結）：整理成一張「今日就能開始的自檢清單」（誘發截圖收藏）\n・第 7 張（行動呼籲）：先把這篇收藏起來照做 7 天！追蹤 @${shortName} 陪${you}少走冤枉路`
+        },
+        {
+          title: "輪播主題 2【建立信任篇｜錯誤 vs 正確對照，展現專業判斷】",
+          meta: "漏斗：建立信任｜建議 7 張（1080×1350）",
+          text: `【封面大標題】${hook2}\n【目標受眾】試過其他方法效果有限、正在觀望${coreProd}的潛在客群\n【逐頁大綱】\n・第 1 張（認知衝突）：結果差距不在天賦或時間多寡，而在關鍵順序\n・第 2 張（對照 1）：盲目跟風硬撐 vs 依照${persona}生活節奏量身調整\n・第 3 張（對照 2）：只追求短期速成 vs 建立可持續的正確系統\n・第 4-5 張（證明機制）：拆解「${coreProd}＋${subProd}」為什麼能穩定帶來改變\n・第 6 張（實戰工具）：給忙碌${persona}的「每天 10 分鐘最小行動公式」\n・第 7 張（行動呼籲）：想知道${you}目前卡在哪一關？私訊我「${dmKeyword}」領取專屬自評表！`
+        },
+        {
+          title: "輪播主題 3【精準轉單篇｜篩選同頻客戶，自然引導私訊諮詢】",
+          meta: "漏斗：合作成交｜建議 6-7 張（1080×1350）",
+          text: `【封面大標題】${hook3}\n【目標受眾】想找專業帶領、徹底解決「${painFull}」的高行動力精準客\n【逐頁大綱】\n・第 1 張（點名受眾）：直接對不想再自己摸索試錯的${persona}說話\n・第 2 張（深度理解）：說出${you}缺的不是毅力，而是一套能配合日常節奏的方法\n・第 3-4 張（服務拆解）：透明公開我的「${coreProd}」分哪 3 階段陪${you}達成目標\n・第 5 張（雙向篩選）：列出「最適合找我的 3 種人」與「不適合的 2 種人」（越篩選越有信任感）\n・第 6 張（行動呼籲）：本週開放 5 位一對一現況評估，私訊「${dmKeyword}」我們先聊聊${you}的目標！`
+        }
+      ];
+
+      // 5. IG Reels Scripts (3 under-60s spoken scripts)
+      const reels = [
+        {
+          title: "Reels 腳本 1【痛點停滑型｜約 45 秒・吸引精準新流量】",
+          meta: "畫面建議：對鏡頭自然口播＋前 3 秒大字標題壓在畫面中央",
+          text: `【0-3秒 黃金鉤子】（眼神看鏡頭、語氣堅定）\n「如果${you}是${persona}，正因為『${painFull}』覺得很心累，先停下來聽我說這 30 秒！」\n\n【3-15秒 痛點共鳴】\n「很多人私訊跟我說：『${shortName}，我也想改變啊，但平常已經夠忙了，試過的方法根本撐不久…』先別責怪自己，這真的不是${you}的問題！」\n\n【15-40秒 觀點翻轉＋乾貨】\n「多數人卡關，是因為一開始就用『消耗意志力』的方式硬撐。真正能讓${you}${desireFull}的做法，是把『${coreProd}』拆成融入日常的小步驟：先調整最關鍵的 1 個習慣，方向對了，不用痛苦硬撐也會看見變化。」\n\n【40-50秒 行動呼籲 CTA】\n「這個帳號專門陪${persona}無痛${desireFull}。先點追蹤，或直接私訊我『${dmKeyword}』，把新手起步懶人包傳給${you}！」`
+        },
+        {
+          title: "Reels 腳本 2【破除迷思型｜約 50 秒・建立專家信任感】",
+          meta: "畫面建議：手拿筆記或產品道具，邊比手勢 1、2 邊講重點",
+          text: `【0-3秒 黃金鉤子】（微搖頭＋手比叉叉）\n「想${desireFull}？拜託先避開這 2 個超浪費時間的坑！」\n\n【3-20秒 拆解錯誤做法】\n「第一個坑：看到別人做什麼有效就照抄，完全沒考慮適不適合${persona}的生活作息；第二個坑：一開始目標訂太滿，三天沒看到結果就放棄，反而更焦慮！」\n\n【20-42秒 交付正確方法】\n「我在帶『${coreProd}』時一定先幫大家做減法：先抓出害${you}一直『${painFull}』的真正源頭，再搭配『${subProd}』一步步校準。做對關鍵 20%，勝過盲目瞎忙！」\n\n【42-55秒 行動呼籲 CTA】\n「${you}以前也踩過這兩個坑嗎？留言告訴我，想拿改善步驟請直接私訊『${dmKeyword}』！」`
+        },
+        {
+          title: "Reels 腳本 3【真實改變故事型｜約 45 秒・高溫度導流私訊】",
+          meta: "畫面建議：工作日常／準備諮詢／飲品特寫＋溫暖口播旁白",
+          text: `【0-3秒 黃金鉤子】\n「三個月前她還因為『${painFull}』差點放棄，現在她已經找回自己超喜歡的狀態了！」\n\n【3-20秒 情境鋪陳】\n「很多來找我的${persona}一開始都很猶豫，怕沒時間、怕又是一次白忙。我都會跟${you}說：『不用第一天就做到滿分，我們先從最容易執行的改變開始。』」\n\n【20-40秒 價值連結】\n「透過客製化的『${coreProd}』，當${you}遇到卡關有人即時幫${you}調整方向，『${desireFull}』其實比想像中輕鬆很多。」\n\n【40-50秒 行動呼籲 CTA】\n「如果${you}也不想再一個人自己摸索，私訊我『${dmKeyword}』兩個字，我陪${you}規劃專屬的第一步！」`
+        }
+      ];
+
+      // 6. IG Story Scripts (3 story sequences)
+      const stories = [
+        {
+          title: "限動腳本 1【互動投票破冰｜拉高限動率、找出潛在名單】",
+          meta: "連發 2 則｜必加 IG「投票貼紙」，投完票的人就是精準潛在客！",
+          text: `【第 1 則｜生活工作照＋痛點投票】\n畫面：日常辦公桌／咖啡照\n文字：「這週跟好幾位${persona}深聊才發現，大家最卡的居然都是同一件事👀 好奇問問看限動裡的${you}，現在也有這個困擾嗎？」\n📊 投票貼紙：《${you}目前最卡哪一關？》\n👉 選項 A：${sliceChars(painFull, 12)}\n👉 選項 B：想開始但不知道第一步怎麼做\n\n【第 2 則｜承接價值預告】\n文字：「剛看後台投票超有共鳴！其實卡住真的不是${you}不夠認真，晚點整理我在做『${coreProd}』最常幫大家微調的 1 個關鍵給${you}們✨」\n（💡 實戰技巧：針對有按投票的粉絲，可用輕鬆語氣私訊感謝互動、開啟話題！）`
+        },
+        {
+          title: "限動腳本 2【日常服務＆見證信任｜軟性種草不硬推銷】",
+          meta: "單則或 2 則｜展現「真的有人在找你服務」的安心感與專業度",
+          text: `【畫面建議】準備諮詢筆記、產品實拍，或客戶回饋對話截圖（記得遮住頭像保護隱私）\n\n【限動文案】\n「剛幫一位${persona}做完『${coreProd}』階段檢視🤍\n原本她超擔心自己太忙跟不上，結果照著我們設計的輕量節奏執行，剛剛開心地跟我分享：『原來不用逼死自己，也能一步步${desireFull}！』\n\n每次收到這種回饋都覺得超有成就感✨\n好的『${coreProd}』從來不是硬塞產品，而是幫${you}找到真正走得長久的方式。」\n\n🔥 互動貼紙：放上【😍 愛心拉桿】或【🙌 拍手貼紙】累積帳號溫度`
+        },
+        {
+          title: "限動腳本 3【對號入座導流私訊｜精準篩選收單】",
+          meta: "每週發 1-2 次｜清楚點名痛點，讓高意願客群主動私訊你",
+          text: `【畫面建議】乾淨純色背景或個人專業微笑照，文字分段清楚好讀\n\n【限動文案】\n「這週特別留了 3 個一對一評估名額，給想認真改變的${persona}🙌\n\n如果${you}符合以下任 2 點：\n✅ 最近一直受困於「${painFull}」\n✅ 不想再自己盲目試錯花冤枉錢\n✅ 希望透過『${coreProd}』穩定${desireFull}\n\n直接回覆這則限動輸入『${dmKeyword}』兩個字📩\n我先傳 3 個簡單問題幫${you}做現況健檢，確認適合我們再開始！」`
+        }
+      ];
+
+      return { roleTitles, bios, visuals, carousels, reels, stories };
+    }
+
+    // Export for Node testing if run outside browser
+    if (typeof module !== "undefined" && module.exports) {
+      module.exports = { analyzeInputs, buildStrategy, charCount, SAMPLES };
+    }
+
+    if (typeof document !== "undefined") {
+      let sampleIdx = 0;
+      let variantSeed = 0;
+      let lastReportText = "";
+
+      const elName = document.getElementById("inputName");
+      const elAudience = document.getElementById("inputAudience");
+      const elProduct = document.getElementById("inputProduct");
+      const errorBox = document.getElementById("errorBox");
+      const resultsWrap = document.getElementById("resultsWrap");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2100);
+      }
+
+      async function copyText(text, btn) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.classList.add("copied");
+          btn.innerHTML = "✓ 已複製";
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.innerHTML = orig;
+          }, 1600);
+        }
+        showToast("✓ 已複製到剪貼簿！");
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      }
+
+      function renderResults(scroll = true) {
+        const rName = elName.value.trim();
+        const rAud = elAudience.value.trim();
+        const rProd = elProduct.value.trim();
+
+        if (!rName || !rAud || !rProd) {
+          errorBox.style.display = "block";
+          return;
+        }
+        errorBox.style.display = "none";
+
+        const ctx = analyzeInputs(rName, rAud, rProd, variantSeed);
+        const data = buildStrategy(ctx);
+
+        document.getElementById("summaryMeta").innerHTML =
+          `已為 <strong>${escapeHtml(ctx.fullName)}</strong> 完成品牌策略定位｜精準客群：<strong>${escapeHtml(ctx.persona)}</strong>｜私訊轉換關鍵字：<strong>「${escapeHtml(ctx.dmKeyword)}」</strong>`;
+
+        // 1. Names
+        const listNames = document.getElementById("listNames");
+        listNames.innerHTML = "";
+        data.roleTitles.forEach(([title, note]) => {
+          const card = document.createElement("div");
+          card.className = "option-card compact-row";
+          card.innerHTML = `
+            <div>
+              <div class="brand-name-text">${escapeHtml(title)}</div>
+              <div class="brand-name-note">${escapeHtml(note)}</div>
+            </div>
+            <button type="button" class="copy-btn">📋 複製</button>
+          `;
+          card.querySelector(".copy-btn").addEventListener("click", function () {
+            copyText(title, this);
+          });
+          listNames.appendChild(card);
+        });
+
+        // 2. BIOs
+        const listBios = document.getElementById("listBios");
+        listBios.innerHTML = "";
+        data.bios.forEach(item => {
+          const len = charCount(item.text);
+          const card = document.createElement("div");
+          card.className = "option-card";
+          card.innerHTML = `
+            <div class="option-top">
+              <div class="option-tag-wrap">
+                <span class="option-label">${escapeHtml(item.title)}</span>
+                <span class="pill-meta ok">✓ ${len} / 60 字</span>
+              </div>
+              <button type="button" class="copy-btn">📋 複製</button>
+            </div>
+            <div class="option-body">${escapeHtml(item.text)}</div>
+          `;
+          card.querySelector(".copy-btn").addEventListener("click", function () {
+            copyText(item.text, this);
+          });
+          listBios.appendChild(card);
+        });
+
+        // 3. Visuals
+        const listVisuals = document.getElementById("listVisuals");
+        listVisuals.innerHTML = "";
+        data.visuals.forEach(v => {
+          const swatchesHtml = v.colors.map(c => `
+            <span class="swatch-item">
+              <span class="swatch-dot" style="background:${c.hex}"></span>
+              <span>${escapeHtml(c.label)} ${c.hex}</span>
+            </span>
+          `).join("");
+          const copyStr = `${v.title}\n配色色碼：${v.colors.map(c => `${c.label} ${c.hex}`).join(" ／ ")}\n${v.desc}`;
+          const card = document.createElement("div");
+          card.className = "option-card";
+          card.innerHTML = `
+            <div class="option-top">
+              <span class="option-label">${escapeHtml(v.title)}</span>
+              <button type="button" class="copy-btn">📋 複製</button>
+            </div>
+            <div class="swatch-bar">${swatchesHtml}</div>
+            <div class="option-body">${escapeHtml(v.desc)}</div>
+          `;
+          card.querySelector(".copy-btn").addEventListener("click", function () {
+            copyText(copyStr, this);
+          });
+          listVisuals.appendChild(card);
+        });
+
+        // 4, 5, 6
+        function renderScriptSection(containerId, items) {
+          const box = document.getElementById(containerId);
+          box.innerHTML = "";
+          items.forEach(item => {
+            const copyStr = `${item.title}\n${item.text}`;
+            const card = document.createElement("div");
+            card.className = "option-card";
+            card.innerHTML = `
+              <div class="option-top">
+                <div class="option-tag-wrap">
+                  <span class="option-label">${escapeHtml(item.title)}</span>
+                  <span class="pill-meta">${escapeHtml(item.meta)}</span>
+                </div>
+                <button type="button" class="copy-btn">📋 複製</button>
+              </div>
+              <div class="option-body">${escapeHtml(item.text)}</div>
+            `;
+            card.querySelector(".copy-btn").addEventListener("click", function () {
+              copyText(copyStr, this);
+            });
+            box.appendChild(card);
+          });
+        }
+
+        renderScriptSection("listCarousels", data.carousels);
+        renderScriptSection("listReels", data.reels);
+        renderScriptSection("listStories", data.stories);
+
+        lastReportText = [
+          `=== ${ctx.fullName} 的 IG 個人品牌精準獲客策略 ===`,
+          `【目標客群】${rAud}`,
+          `【產品服務】${rProd}`,
+          ``,
+          `【1. 建議個人品牌名稱】`,
+          ...data.roleTitles.map(([t, n], i) => `${i + 1}. ${t}（${n}）`),
+          ``,
+          `【2. 個人 BIO 簡介（嚴格 60 字內）】`,
+          ...data.bios.map(b => `■ ${b.title}（${charCount(b.text)}字）\n${b.text}`),
+          ``,
+          `【3. 建議品牌主視覺配色與意象】`,
+          ...data.visuals.map(v => `■ ${v.title}\n配色：${v.colors.map(c => `${c.label} ${c.hex}`).join(" / ")}\n${v.desc}`),
+          ``,
+          `【4. IG 輪播圖三個精準主題】`,
+          ...data.carousels.map(c => `■ ${c.title}\n${c.text}`),
+          ``,
+          `【5. IG Reels 短影音三個口播腳本（1分鐘內）】`,
+          ...data.reels.map(r => `■ ${r.title}\n${r.text}`),
+          ``,
+          `【6. IG 限動 3 個腳本】`,
+          ...data.stories.map(s => `■ ${s.title}\n${s.text}`)
+        ].join("\n\n");
+
+        resultsWrap.classList.add("active");
+        if (scroll) {
+          resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      document.getElementById("generateBtn").addEventListener("click", () => {
+        variantSeed = 0;
+        renderResults(true);
+      });
+
+      document.getElementById("regenBtn").addEventListener("click", () => {
+        variantSeed += 1;
+        renderResults(false);
+        showToast("✨ 已切換一組新的切角與私訊關鍵字！");
+      });
+
+      document.getElementById("sampleBtn").addEventListener("click", () => {
+        const s = SAMPLES[sampleIdx % SAMPLES.length];
+        sampleIdx += 1;
+        elName.value = s.name;
+        elAudience.value = s.audience;
+        elProduct.value = s.product;
+        errorBox.style.display = "none";
+        variantSeed = 0;
+        renderResults(true);
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        elName.value = "";
+        elAudience.value = "";
+        elProduct.value = "";
+        errorBox.style.display = "none";
+        resultsWrap.classList.remove("active");
+        elName.focus();
+      });
+
+      document.getElementById("copyAllBtn").addEventListener("click", function () {
+        if (lastReportText) copyText(lastReportText, this);
+      });
+
+      document.getElementById("shareLinkBtn").addEventListener("click", function () {
+        const params = new URLSearchParams({
+          n: elName.value.trim(),
+          a: elAudience.value.trim(),
+          p: elProduct.value.trim()
+        });
+        const url = `${location.origin}${location.pathname}?${params.toString()}`;
+        copyText(url, this);
+        showToast("🔗 已複製專屬結果連結！夥伴點開即可直接查看");
+      });
+
+      document.querySelectorAll(".chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const target = document.getElementById(chip.dataset.target);
+          const cur = target.value.trim();
+          target.value = cur ? `${cur}，${chip.dataset.text}` : chip.dataset.text;
+          target.focus();
+        });
+      });
+
+      (function initFromUrl() {
+        const q = new URLSearchParams(location.search);
+        if (q.get("n") && q.get("a") && q.get("p")) {
+          elName.value = q.get("n");
+          elAudience.value = q.get("a");
+          elProduct.value = q.get("p");
+          renderResults(false);
+        }
+      })();
+    }
+  </script>
+</body>
+</html>
